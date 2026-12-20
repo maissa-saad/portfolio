@@ -28,9 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fredoka.variable} ${quicksand.variable} h-full antialiased`}
+      className={`${fredoka.variable} ${quicksand.variable} antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-screen flex-col">
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
