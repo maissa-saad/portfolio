@@ -1,11 +1,122 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-quicksand), ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-quicksand), ui-rounded, system-ui, sans-serif;
+}
+
+@theme {
+  --color-blush-50: #fff7fa;
+  --color-blush-100: #ffeaf2;
+  --color-blush-200: #ffd6e6;
+  --color-blush-300: #ffb8d3;
+  --color-blush-400: #ff8fbb;
+  --color-blush-500: #f45f9f;
+  --color-blush-600: #d1337a;
+  --color-blush-700: #a82466;
+  --color-plum-700: #6b3355;
+  --color-plum-900: #4a1d3a;
+  --color-lilac-200: #eadcff;
+  --color-lilac-400: #c4a6ff;
+  --color-mint-200: #d4f5e6;
+  --color-butter-200: #fff0c2;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: #020617;
-  color: white;
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-blush-50);
+  background-image: radial-gradient(var(--color-blush-200) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  color: var(--color-plum-700);
+}
+
+section[id] {
+  scroll-margin-top: 7rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blush-600);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+@layer components {
+  .sticker-card {
+    border: 2px solid var(--color-blush-200);
+    background: rgb(255 255 255 / 0.92);
+    border-radius: 1.5rem;
+    box-shadow: 0 6px 0 var(--color-blush-200);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .sticker-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-blush-300);
+    box-shadow: 0 10px 0 var(--color-blush-300);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-blush-200);
+    background: var(--color-blush-100);
+    padding: 0.25rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-blush-700);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-twinkle {
+    animation: none;
+  }
+
+  .sticker-card {
+    transition: none;
+  }
+
+  .sticker-card:hover {
+    transform: none;
+  }
 }

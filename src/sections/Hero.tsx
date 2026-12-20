@@ -1,35 +1,47 @@
 import Container from "@/components/Container";
 import ButtonLink from "@/components/ButtonLink";
+import { Heart, Sparkle } from "@/components/icons";
 
 export default function Hero() {
   return (
-    <section className="flex min-h-screen items-start bg-gradient-to-br from-slate-950 via-slate-900 to-black pt-16">
+    <section className="relative overflow-hidden pt-40 pb-24 sm:pt-44">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Sparkle className="animate-twinkle absolute left-[8%] top-40 h-8 w-8 text-blush-300" />
+        <Sparkle className="animate-twinkle absolute right-[12%] top-48 h-6 w-6 text-lilac-400" />
+        <Heart className="animate-float absolute right-[8%] top-72 hidden h-12 w-12 text-blush-300 sm:block" />
+        <span className="animate-float absolute right-[20%] bottom-24 hidden text-6xl sm:block">
+          ☁️
+        </span>
+        <span className="animate-float absolute left-[4%] bottom-16 hidden text-5xl lg:block">
+          🎀
+        </span>
+        <Sparkle className="animate-twinkle absolute bottom-32 right-[35%] h-5 w-5 text-butter-200" />
+      </div>
+
       <Container>
-        <div className="max-w-4xl pt-5">
+        <div className="relative max-w-3xl">
+          <span className="chip">☁️ Cloud • DevOps • Automation</span>
 
-          <span className="inline-flex items-center rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-300">
-            ☁️ Cloud • DevOps • Automation
-          </span>
-
-          <h1 className="mt-8 text-6xl font-extrabold tracking-tight text-white md:text-7xl">
-            Maïssa Saad
+          <h1 className="mt-8 font-display text-6xl font-bold tracking-tight text-plum-900 md:text-8xl">
+            Maïssa <span className="text-blush-600">Saad</span>
           </h1>
 
-          <h2 className="mt-5 text-3xl font-semibold text-violet-400 md:text-4xl">
-            Building reliable cloud infrastructures through automation.
-          </h2>
+          <p className="mt-5 font-display text-2xl font-semibold text-blush-700 md:text-3xl">
+            Building reliable cloud infrastructures through automation{" "}
+            <span aria-hidden="true">✨</span>
+          </p>
 
-          <p className="mt-8 max-w-3xl text-lg leading-9 text-slate-300">
-            Master&apos;s student in Cloud & DevOps at Sorbonne University.
-            I enjoy designing infrastructures, automating deployments,
-            and understanding how technologies work together to build
-            scalable, reliable and maintainable systems.
+          <p className="mt-8 max-w-2xl text-lg leading-9 text-plum-700">
+            Master&apos;s student in Cloud &amp; DevOps at Sorbonne University and
+            DevOps apprentice at Safran Helicopter Engines. I enjoy designing
+            infrastructures, automating deployments, and understanding how
+            technologies work together to build scalable, reliable and
+            maintainable systems.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-
             <ButtonLink href="/projects">
-              View Projects
+              <span aria-hidden="true">🎀</span> View Projects
             </ButtonLink>
 
             <ButtonLink
@@ -39,27 +51,15 @@ export default function Hero() {
               variant="secondary"
               external
             >
-              Download CV
+              <span aria-hidden="true">💌</span> Download CV
             </ButtonLink>
-
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-
-          <div className="rounded-full border border-slate-700 bg-slate-900 px-5 py-3 text-slate-300">
-                📍 Paris, France
-          </div>
-
-          <div className="rounded-full border border-slate-700 bg-slate-900 px-5 py-3 text-slate-300">
-                🎓 Sorbonne University
-          </div>
-
-          <div className="rounded-full border border-violet-500/40 bg-violet-500/10 px-5 py-3 text-violet-300">
-                ● Available for apprenticeship • September 2026
-          </div>
-
-          </div>
-
+          <ul className="mt-10 flex flex-wrap gap-3">
+            <li className="chip">📍 France</li>
+            <li className="chip">🎓 Sorbonne University</li>
+            <li className="chip">💼 Safran Helicopter Engines</li>
+          </ul>
         </div>
       </Container>
     </section>

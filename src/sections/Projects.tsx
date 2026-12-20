@@ -1,56 +1,59 @@
 import Container from "@/components/Container";
+import ButtonLink from "@/components/ButtonLink";
+import SectionTitle from "@/components/SectionTitle";
 import { projects } from "@/data/projects";
+
+const FEATURED_COUNT = 6;
 
 export default function Projects() {
   return (
-    <section
-      id="projects"
-      className="bg-slate-950 py-28"
-    >
+    <section id="projects" className="bg-white/60 py-24">
       <Container>
+        <SectionTitle
+          emoji="🎀"
+          title="Featured Projects"
+          subtitle="A selection of academic and team projects around cloud, DevOps and software engineering."
+        />
 
-        <h2 className="text-4xl font-bold">
-          Featured Projects
-        </h2>
-
-        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-
-          {projects.map((project) => (
-
-            <article
-              key={project.title}
-              className="rounded-3xl bg-white p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-xl"
-            >
-
-              <h3 className="text-2xl font-bold">
-                {project.title}
-              </h3>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-
-                {project.technologies.map((tech) => (
-
+        <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {projects.slice(0, FEATURED_COUNT).map((project) => (
+            <li key={project.id}>
+              <article className="sticker-card flex h-full flex-col p-8">
+                <div className="flex items-center justify-between gap-3">
                   <span
-                    key={tech}
-                    className="rounded-full bg-violet-100 px-3 py-1 text-sm text-violet-700"
+                    aria-hidden="true"
+                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blush-100 text-2xl"
                   >
-                    {tech}
+                    {project.emoji}
                   </span>
+                  <span className="chip">{project.year}</span>
+                </div>
 
-                ))}
+                <h3 className="mt-5 font-display text-2xl font-bold text-plum-900">
+                  {project.title}
+                </h3>
 
-              </div>
+                <p className="mt-4 flex-1 leading-7 text-plum-700">
+                  {project.description}
+                </p>
 
-              <p className="mt-6 text-gray-600 leading-7">
-                {project.description}
-              </p>
-
-            </article>
-
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {project.technologies.slice(0, 4).map((tech) => (
+                    <li key={tech} className="chip">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </li>
           ))}
+        </ul>
 
+        <div className="mt-12">
+          <ButtonLink href="/projects" variant="secondary">
+            <span aria-hidden="true">✨</span> See all projects
+          </ButtonLink>
         </div>
-
       </Container>
     </section>
   );

@@ -1,47 +1,23 @@
 import Container from "@/components/Container";
-
-const skills = [
-  "Docker",
-  "Kubernetes",
-  "Azure",
-  "Terraform",
-  "Ansible",
-  "Git",
-  "GitHub Actions",
-  "Linux",
-  "Python",
-  "Bash",
-  "Networking",
-  "CI/CD",
-];
+import SectionTitle from "@/components/SectionTitle";
+import SkillCategory from "@/components/SkillCategory";
+import { skillGroups } from "@/data/skills";
 
 export default function TechStack() {
   return (
-    <section
-      id="skills"
-      className="py-28"
-    >
+    <section id="skills" className="py-24">
       <Container>
+        <SectionTitle
+          emoji="✨"
+          title="Tech Stack"
+          subtitle="Technologies and tools I use to design, automate and maintain reliable cloud infrastructures."
+        />
 
-        <h2 className="text-4xl font-bold">
-          Tech Stack
-        </h2>
-
-        <div className="mt-12 flex flex-wrap gap-4">
-
-          {skills.map((skill) => (
-
-            <span
-              key={skill}
-              className="rounded-xl border border-violet-200 px-5 py-3 font-medium hover:bg-violet-50"
-            >
-              {skill}
-            </span>
-
+        <div className="grid gap-6 md:grid-cols-2">
+          {skillGroups.map((group) => (
+            <SkillCategory key={group.title} {...group} />
           ))}
-
         </div>
-
       </Container>
     </section>
   );

@@ -1,83 +1,60 @@
-import Navbar from "@/components/Navbar";
 import Container from "@/components/Container";
+import SectionTitle from "@/components/SectionTitle";
+
+const contacts = [
+  {
+    emoji: "💌",
+    label: "Email",
+    value: "maissa.saad.pro@gmail.com",
+    href: "mailto:maissa.saad.pro@gmail.com",
+  },
+  {
+    emoji: "💼",
+    label: "LinkedIn",
+    value: "linkedin.com/in/maissa-saad",
+    href: "https://www.linkedin.com/in/maissa-saad",
+  },
+  {
+    emoji: "🐙",
+    label: "GitHub",
+    value: "github.com/maissa-saad",
+    href: "https://github.com/maissa-saad",
+  },
+];
+
 export default function ContactPage() {
   return (
-    <>
-      <Navbar />
+    <main className="min-h-screen pt-36 pb-24 sm:pt-32">
+      <Container>
+        <SectionTitle
+          emoji="💌"
+          title="Contact"
+          subtitle="Feel free to reach out to discuss cloud, DevOps or any opportunity."
+        />
 
-      <main className="min-h-screen bg-slate-950 pt-32 pb-20 text-white">
-        <Container>
+        <ul className="grid gap-6 md:grid-cols-3">
+          {contacts.map((contact) => (
+            <li key={contact.label} className="sticker-card p-8">
+              <p aria-hidden="true" className="text-3xl">
+                {contact.emoji}
+              </p>
 
-          <h1 className="text-6xl font-extrabold tracking-tight">
-            Contact
-          </h1>
+              <p className="mt-3 font-display text-xl font-semibold text-plum-900">
+                {contact.label}
+              </p>
 
-          <p className="mt-6 max-w-2xl text-xl leading-9 text-slate-400">
-            I&apos;m currently looking for a Cloud & DevOps apprenticeship starting
-            in September 2026. Feel free to contact me if you would like to
-            discuss an opportunity.
-          </p>
-
-          <div className="mt-16 rounded-3xl border border-slate-800 bg-slate-900/60 p-10">
-
-            <div className="space-y-8">
-
-              <div>
-                <p className="text-sm uppercase tracking-widest text-violet-400">
-                  Email
-                </p>
-
-                <a
-                  href="mailto:maissa.saad.pro@gmail.com"
-                  className="mt-2 block text-xl text-white hover:text-violet-400 transition"
-                >
-                  maissa.saad.pro@gmail.com
-                </a>
-              </div>
-
-              <div>
-                <p className="text-sm uppercase tracking-widest text-violet-400">
-                  LinkedIn
-                </p>
-
-                <a
-                  href="https://www.linkedin.com/in/maissa-saad"
-                  target="_blank"
-                  className="mt-2 block text-xl text-white hover:text-violet-400 transition"
-                >
-                  linkedin.com/in/maissa-saad
-                </a>
-              </div>
-
-              <div>
-                <p className="text-sm uppercase tracking-widest text-violet-400">
-                  GitHub
-                </p>
-
-                <a
-                  href="https://github.com/maissa-saad"
-                  target="_blank"
-                  className="mt-2 block text-xl text-white hover:text-violet-400 transition"
-                >
-                  github.com/maissa-saad
-                </a>
-              </div>
-
-              <div>
-                <p className="text-sm uppercase tracking-widest text-violet-400">
-                  Phone
-                </p>
-
-                <p className="mt-2 text-xl">
-                  +33 7 60 01 77 33
-                </p>
-
-              </div>
-            </div>
-          </div>
-
-        </Container>
-      </main>
-    </>
+              <a
+                href={contact.href}
+                target={contact.href.startsWith("http") ? "_blank" : undefined}
+                rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="mt-2 block break-words font-semibold text-blush-700 underline decoration-blush-300 decoration-2 underline-offset-4 transition hover:text-blush-600"
+              >
+                {contact.value}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </main>
   );
 }

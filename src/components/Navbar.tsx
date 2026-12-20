@@ -1,40 +1,44 @@
-import Container from "@/components/Container";
 import Link from "next/link";
+import Container from "@/components/Container";
+import { Heart } from "@/components/icons";
 
+const links = [
+  { href: "/about", label: "About", emoji: "🌸" },
+  { href: "/#experience", label: "Experience", emoji: "💼" },
+  { href: "/projects", label: "Projects", emoji: "🎀" },
+  { href: "/skills", label: "Skills", emoji: "✨" },
+  { href: "/contact", label: "Contact", emoji: "💌" },
+];
 
 export default function Navbar() {
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-slate-800 bg-slate-950/90 backdrop-blur-xl">
+    <header className="fixed top-0 z-50 w-full border-b-2 border-blush-200 bg-white/85 backdrop-blur-xl">
       <Container>
-        <nav className="flex h-16 items-center justify-between">
-
+        <nav
+          aria-label="Main navigation"
+          className="flex flex-col items-center justify-between gap-2 py-3 sm:h-16 sm:flex-row sm:py-0"
+        >
           <Link
             href="/"
-            className="text-xl font-bold tracking-tight transition hover:opacity-80"
+            className="flex items-center gap-2 font-display text-xl font-bold text-plum-900 transition hover:opacity-80"
           >
-            <span className="text-violet-400">M</span>aïssa Saad
+            <Heart className="h-5 w-5 text-blush-500" />
+            Maïssa Saad
           </Link>
 
-          <div className="flex gap-10 text-sm font-medium text-slate-400">
-
-            <Link href="/about" className="transition hover:text-violet-400">
-              About
-            </Link>
-
-            <Link href="/projects" className="transition hover:text-violet-400">
-              Projects
-            </Link>
-
-            <Link href="/skills" className="transition hover:text-violet-400">
-              Skills
-            </Link>
-
-            <Link href="/contact" className="transition hover:text-violet-400">
-              Contact
-            </Link>
-
-          </div>
-
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-semibold text-plum-700 sm:gap-x-7">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex items-center gap-1 transition hover:text-blush-600"
+                >
+                  <span aria-hidden="true">{link.emoji}</span>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       </Container>
     </header>
