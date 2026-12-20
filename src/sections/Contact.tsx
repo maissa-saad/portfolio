@@ -1,6 +1,7 @@
 import ButtonLink from "@/components/ButtonLink";
 import Container from "@/components/Container";
 import { Flower } from "@/components/icons";
+import { withBase } from "@/lib/paths";
 
 export default function Contact() {
   return (
@@ -32,7 +33,7 @@ export default function Contact() {
             </ButtonLink>
 
             <ButtonLink
-              href="/cv.pdf"
+              href={withBase("/cv.pdf")}
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"

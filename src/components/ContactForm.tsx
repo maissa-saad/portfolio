@@ -4,6 +4,54 @@ import { FormEvent, useState } from "react";
 import { buttonBase, buttonVariants } from "@/components/Button";
 import { CONTACT_LIMITS, validateContact } from "@/lib/contact";
 
+
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
+/*
+  Vercel build: the form calls our own API route (/api/contact), which checks
+  the data again and writes to Supabase on the server.
+  GitHub Pages build: there is no server, so the browser writes straight to
+  Supabase. This is safe because the key is the public "publishable" one and
+  the database rules (Row Level Security) only allow adding a valid message.
+*/
+async function sendMessage(
+  message: { name: string; email: string; message: string },
+  isBot: boolean,
+): Promise<Response> {
+  if (!IS_STATIC_EXPORT) {
+    return fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(isBot ? { ...message, website: "bot" } : message),
+    });
+  }
+
+  if (isBot) {
+    return new Response(null, { status: 201 });
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  if (!url || !key) {
+    return Response.json(
+      { error: "The contact form is not configured yet." },
+      { status: 503 },
+    );
+  }
+
+  return fetch(`${url}/rest/v1/contact_messages`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify(message),
+  });
+}
+
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldClass =
@@ -31,11 +79,7 @@ export default function ContactForm() {
     setFeedback("");
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const response = await sendMessage(check.value, check.isBot);
 
       if (!response.ok) {
         const body = (await response.json().catch(() => null)) as {
