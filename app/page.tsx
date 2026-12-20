@@ -5,6 +5,9 @@ import Projects from "@/sections/Projects";
 import TechStack from "@/sections/TechStack";
 import Contact from "@/sections/Contact";
 
+// Re-read the database at most once a minute (Incremental Static Regeneration).
+export const revalidate = 60;
+
 export default function Home() {
   return (
     <main>

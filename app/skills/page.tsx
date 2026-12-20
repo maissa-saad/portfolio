@@ -1,9 +1,14 @@
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
 import SkillCategory from "@/components/SkillCategory";
-import { skillGroups } from "@/data/skills";
+import { getSkillGroups } from "@/lib/content";
 
-export default function SkillsPage() {
+// Re-read the database at most once a minute (Incremental Static Regeneration).
+export const revalidate = 60;
+
+export default async function SkillsPage() {
+  const { data: skillGroups } = await getSkillGroups();
+
   return (
     <main className="min-h-screen pt-36 pb-24 sm:pt-32">
       <Container>
