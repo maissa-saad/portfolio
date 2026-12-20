@@ -1,11 +1,17 @@
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
+import { Flower } from "@/components/icons";
 import SkillCategory from "@/components/SkillCategory";
 import { skillGroups } from "@/data/skills";
 
 export default function TechStack() {
   return (
-    <section id="skills" className="py-24">
+    <section id="skills" className="relative overflow-hidden py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Flower className="absolute right-[20%] top-10 hidden h-7 w-7 text-blush-300 sm:block" />
+        <Flower className="absolute -right-12 bottom-28 h-36 w-36 -rotate-6 text-blush-200" />
+      </div>
+
       <Container>
         <SectionTitle
           emoji="✨"

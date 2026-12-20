@@ -27,3 +27,23 @@ export function Heart({ className }: IconProps) {
     </svg>
   );
 }
+
+/* Five-petal flower: petals use currentColor, the center is a soft butter yellow. */
+export function Flower({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+      className={className}
+    >
+      <g fill="currentColor">
+        <circle cx="24" cy="11" r="9" />
+        <circle cx="24" cy="11" r="9" transform="rotate(72 24 24)" />
+        <circle cx="24" cy="11" r="9" transform="rotate(144 24 24)" />
+        <circle cx="24" cy="11" r="9" transform="rotate(216 24 24)" />
+        <circle cx="24" cy="11" r="9" transform="rotate(288 24 24)" />
+      </g>
+      <circle cx="24" cy="24" r="6" fill="#fff1cf" />
+    </svg>
+  );
+}
