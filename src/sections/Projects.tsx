@@ -2,11 +2,13 @@ import Container from "@/components/Container";
 import ButtonLink from "@/components/ButtonLink";
 import SectionTitle from "@/components/SectionTitle";
 import { Flower } from "@/components/icons";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/lib/content";
 
 const FEATURED_COUNT = 6;
 
-export default function Projects() {
+export default async function Projects() {
+  const { data: projects } = await getProjects();
+
   return (
     <section id="projects" className="relative overflow-hidden bg-white/60 py-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

@@ -2,9 +2,11 @@ import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
 import { Flower } from "@/components/icons";
 import SkillCategory from "@/components/SkillCategory";
-import { skillGroups } from "@/data/skills";
+import { getSkillGroups } from "@/lib/content";
 
-export default function TechStack() {
+export default async function TechStack() {
+  const { data: skillGroups } = await getSkillGroups();
+
   return (
     <section id="skills" className="relative overflow-hidden py-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

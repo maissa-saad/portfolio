@@ -1,9 +1,11 @@
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
 import { Flower } from "@/components/icons";
-import { experiences } from "@/data/experiences";
+import { getExperiences } from "@/lib/content";
 
-export default function Timeline() {
+export default async function Timeline() {
+  const { data: experiences } = await getExperiences();
+
   return (
     <section id="experience" className="relative overflow-hidden py-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

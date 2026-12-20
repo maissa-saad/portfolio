@@ -1,4 +1,5 @@
 import Container from "@/components/Container";
+import ContactForm from "@/components/ContactForm";
 import SectionTitle from "@/components/SectionTitle";
 
 const contacts = [
@@ -54,6 +55,19 @@ export default function ContactPage() {
             </li>
           ))}
         </ul>
+
+        <div className="sticker-card mt-12 max-w-2xl p-8 sm:p-10">
+          <h2 className="font-display text-3xl font-bold text-plum-900">
+            Send me a message
+          </h2>
+
+          <p className="mt-3 mb-8 leading-7 text-plum-700">
+            Your message is stored securely and I will get back to you by
+            email.
+          </p>
+
+          <ContactForm />
+        </div>
       </Container>
     </main>
   );

@@ -2,37 +2,64 @@ name: CI
 
 on:
   push:
+  pull_request:
 
-permissions: 
+permissions:
   contents: read
   packages: write
 
-jobs: 
+jobs:
   test:
     runs-on: ubuntu-latest
+
+    env:
+      APP_ENV: development
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL_DEV }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY_DEV }}
 
     steps:
       - name: checkout code
         uses: actions/checkout@v4
 
-      - name: login ghcr
-        uses: docker/login-action@v3
-        with: 
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
 
       - name: install dependencies
         run: npm ci
 
       - name: run lint
         run: npm run lint
-      
+
       - name: build
         run: npm run build
+
+      - name: start the site in the background
+        run: |
+          npm start &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/api/health > /dev/null && exit 0
+            sleep 2
+          done
+          echo "site did not start" && exit 1
+
+      - name: integration tests (GET and POST on the running site)
+        env:
+          BASE_URL: http://localhost:3000
+          REQUIRE_DB: ${{ secrets.SUPABASE_URL_DEV != '' }}
+        run: npm run test:integration
+
+      - name: login ghcr
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: créer une image docker
         run: docker build -t ghcr.io/${{ github.repository }}:${{ github.sha }} .
 
       - name: push l'image créer dans ghcr
-        run: docker push ghcr.io/${{ github.repository }}:${{ github.sha }} 
+        run: docker push ghcr.io/${{ github.repository }}:${{ github.sha }}
