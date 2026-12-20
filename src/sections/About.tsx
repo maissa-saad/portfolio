@@ -1,5 +1,6 @@
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
+import { Flower } from "@/components/icons";
 
 const highlights = [
   { emoji: "🎓", label: "Master's in Cloud & DevOps", detail: "Sorbonne University" },
@@ -9,7 +10,12 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-white/60 py-24">
+    <section id="about" className="relative overflow-hidden bg-white/60 py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Flower className="absolute -right-8 top-12 h-32 w-32 rotate-12 text-blush-200" />
+        <Flower className="absolute bottom-10 left-[44%] hidden h-6 w-6 text-blush-300 sm:block" />
+      </div>
+
       <Container>
         <SectionTitle emoji="🌸" title="About Me" />
 

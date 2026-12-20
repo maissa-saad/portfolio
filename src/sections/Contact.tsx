@@ -1,14 +1,20 @@
 import ButtonLink from "@/components/ButtonLink";
 import Container from "@/components/Container";
+import { Flower } from "@/components/icons";
 
 export default function Contact() {
   return (
     <section id="contact" className="bg-white/60 py-24">
       <Container>
         <div className="sticker-card p-8 text-center sm:p-14">
-          <p aria-hidden="true" className="text-4xl">
-            💌
-          </p>
+          <div
+            aria-hidden="true"
+            className="flex items-center justify-center gap-3"
+          >
+            <Flower className="h-5 w-5 text-blush-300" />
+            <Flower className="h-8 w-8 text-blush-400" />
+            <Flower className="h-5 w-5 text-blush-300" />
+          </div>
 
           <h2 className="mt-3 font-display text-4xl font-bold text-plum-900 sm:text-5xl">
             Let&apos;s talk Cloud &amp; DevOps!

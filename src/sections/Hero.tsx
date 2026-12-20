@@ -1,34 +1,30 @@
 import Container from "@/components/Container";
 import ButtonLink from "@/components/ButtonLink";
-import { Heart, Sparkle } from "@/components/icons";
+import { Flower, Sparkle } from "@/components/icons";
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pt-40 pb-24 sm:pt-44">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <Sparkle className="animate-twinkle absolute left-[8%] top-40 h-8 w-8 text-blush-300" />
-        <Sparkle className="animate-twinkle absolute right-[12%] top-48 h-6 w-6 text-lilac-400" />
-        <Heart className="animate-float absolute right-[8%] top-72 hidden h-12 w-12 text-blush-300 sm:block" />
-        <span className="animate-float absolute right-[20%] bottom-24 hidden text-6xl sm:block">
-          ☁️
-        </span>
-        <span className="animate-float absolute left-[4%] bottom-16 hidden text-5xl lg:block">
-          🎀
-        </span>
-        <Sparkle className="animate-twinkle absolute bottom-32 right-[35%] h-5 w-5 text-butter-200" />
+        <Flower className="animate-spin-slow absolute -right-10 top-32 h-44 w-44 text-blush-200 sm:right-[6%] sm:h-60 sm:w-60" />
+        <Flower className="animate-float absolute right-[31%] top-64 hidden h-10 w-10 text-blush-300 sm:block" />
+        <Flower className="absolute -left-8 bottom-6 hidden h-28 w-28 rotate-12 text-blush-200 lg:block" />
+        <Sparkle className="absolute right-[40%] bottom-28 h-4 w-4 text-butter-200" />
       </div>
 
       <Container>
         <div className="relative max-w-3xl">
-          <span className="chip">☁️ Cloud • DevOps • Automation</span>
+          <span className="chip">
+            <Flower className="h-4 w-4 text-blush-400" />
+            Cloud • DevOps • Automation
+          </span>
 
           <h1 className="mt-8 font-display text-6xl font-bold tracking-tight text-plum-900 md:text-8xl">
-            Maïssa <span className="text-blush-600">Saad</span>
+            Maïssa <span className="text-gradient">Saad</span>
           </h1>
 
           <p className="mt-5 font-display text-2xl font-semibold text-blush-700 md:text-3xl">
-            Building reliable cloud infrastructures through automation{" "}
-            <span aria-hidden="true">✨</span>
+            Building reliable cloud infrastructures through automation
           </p>
 
           <p className="mt-8 max-w-2xl text-lg leading-9 text-plum-700">
@@ -40,9 +36,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <ButtonLink href="/projects">
-              <span aria-hidden="true">🎀</span> View Projects
-            </ButtonLink>
+            <ButtonLink href="/projects">View Projects</ButtonLink>
 
             <ButtonLink
               href="/cv.pdf"
@@ -51,7 +45,7 @@ export default function Hero() {
               variant="secondary"
               external
             >
-              <span aria-hidden="true">💌</span> Download CV
+              Download CV
             </ButtonLink>
           </div>
 
