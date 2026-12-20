@@ -1,6 +1,7 @@
 import Container from "@/components/Container";
 import ButtonLink from "@/components/ButtonLink";
 import { Flower, Sparkle } from "@/components/icons";
+import { withBase } from "@/lib/paths";
 
 export default function Hero() {
   return (
@@ -39,7 +40,7 @@ export default function Hero() {
             <ButtonLink href="/projects">View Projects</ButtonLink>
 
             <ButtonLink
-              href="/cv.pdf"
+              href={withBase("/cv.pdf")}
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"

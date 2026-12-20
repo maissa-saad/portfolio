@@ -1,6 +1,7 @@
 import Container from "@/components/Container";
 import ButtonLink from "@/components/ButtonLink";
 import SectionTitle from "@/components/SectionTitle";
+import { withBase } from "@/lib/paths";
 
 export default function CVPage() {
   return (
@@ -13,7 +14,7 @@ export default function CVPage() {
         />
 
         <ButtonLink
-          href="/cv.pdf"
+          href={withBase("/cv.pdf")}
           target="_blank"
           rel="noopener noreferrer"
           external
