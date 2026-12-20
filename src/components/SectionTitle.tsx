@@ -1,4 +1,4 @@
-import { Heart } from "@/components/icons";
+import { Flower } from "@/components/icons";
 
 type SectionTitleProps = {
   emoji: string;
@@ -28,8 +28,8 @@ export default function SectionTitle({
       )}
 
       <div className="mt-5 flex items-center gap-2" aria-hidden="true">
-        <Heart className="h-4 w-4 text-blush-400" />
-        <span className="h-1 w-16 rounded-full bg-blush-300" />
+        <Flower className="h-5 w-5 text-blush-400" />
+        <span className="h-1 w-16 rounded-full bg-gradient-to-r from-blush-300 to-blush-200" />
       </div>
     </div>
   );

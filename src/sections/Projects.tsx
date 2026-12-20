@@ -1,13 +1,21 @@
 import Container from "@/components/Container";
 import ButtonLink from "@/components/ButtonLink";
 import SectionTitle from "@/components/SectionTitle";
-import { projects } from "@/data/projects";
+import { Flower } from "@/components/icons";
+import { getProjects } from "@/lib/content";
 
 const FEATURED_COUNT = 6;
 
-export default function Projects() {
+export default async function Projects() {
+  const { data: projects } = await getProjects();
+
   return (
-    <section id="projects" className="bg-white/60 py-24">
+    <section id="projects" className="relative overflow-hidden bg-white/60 py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Flower className="absolute left-[58%] -top-5 h-16 w-16 rotate-45 text-blush-200" />
+        <Flower className="absolute bottom-16 right-[4%] hidden h-8 w-8 text-blush-300 sm:block" />
+      </div>
+
       <Container>
         <SectionTitle
           emoji="🎀"

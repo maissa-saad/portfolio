@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/Container";
-import { Heart } from "@/components/icons";
+import { Flower } from "@/components/icons";
 
 const links = [
   { href: "/about", label: "About", emoji: "🌸" },
@@ -22,7 +22,7 @@ export default function Navbar() {
             href="/"
             className="flex items-center gap-2 font-display text-xl font-bold text-plum-900 transition hover:opacity-80"
           >
-            <Heart className="h-5 w-5 text-blush-500" />
+            <Flower className="h-6 w-6 text-blush-400" />
             Maïssa Saad
           </Link>
 

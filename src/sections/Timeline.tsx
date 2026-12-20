@@ -1,10 +1,18 @@
 import Container from "@/components/Container";
 import SectionTitle from "@/components/SectionTitle";
-import { experiences } from "@/data/experiences";
+import { Flower } from "@/components/icons";
+import { getExperiences } from "@/lib/content";
 
-export default function Timeline() {
+export default async function Timeline() {
+  const { data: experiences } = await getExperiences();
+
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="relative overflow-hidden py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Flower className="absolute right-[9%] top-28 hidden h-10 w-10 -rotate-12 text-blush-300 sm:block" />
+        <Flower className="absolute -left-10 bottom-20 h-28 w-28 rotate-6 text-blush-200" />
+      </div>
+
       <Container>
         <SectionTitle
           emoji="💼"

@@ -5,6 +5,10 @@
   --font-display: var(--font-fredoka), var(--font-quicksand), ui-rounded, system-ui, sans-serif;
 }
 
+/*
+  Palette: the original pinks and lilac, used softly (cream background,
+  pale petals, gentle shadows). Token names are shared by all components.
+*/
 @theme {
   --color-blush-50: #fff7fa;
   --color-blush-100: #ffeaf2;
@@ -28,8 +32,8 @@ html {
 
 body {
   background-color: var(--color-blush-50);
-  background-image: radial-gradient(var(--color-blush-200) 1.2px, transparent 1.2px);
-  background-size: 26px 26px;
+  background-image:
+    linear-gradient(180deg, #fff7fa 0%, #ffeef5 55%, #ffe4ef 100%);
   color: var(--color-plum-700);
 }
 
@@ -46,16 +50,16 @@ section[id] {
 @layer components {
   .sticker-card {
     border: 2px solid var(--color-blush-200);
-    background: rgb(255 255 255 / 0.92);
-    border-radius: 1.5rem;
-    box-shadow: 0 6px 0 var(--color-blush-200);
+    background: rgb(255 255 255 / 0.85);
+    border-radius: 1.75rem;
+    box-shadow: 0 8px 24px rgb(255 143 187 / 0.2);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
 
   .sticker-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--color-blush-300);
-    box-shadow: 0 10px 0 var(--color-blush-300);
+    box-shadow: 0 14px 32px rgb(255 143 187 / 0.32);
   }
 
   .chip {
@@ -63,12 +67,19 @@ section[id] {
     align-items: center;
     gap: 0.4rem;
     border-radius: 9999px;
-    border: 2px solid var(--color-blush-200);
+    border: 1.5px solid var(--color-blush-200);
     background: var(--color-blush-100);
     padding: 0.25rem 0.85rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-blush-700);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(90deg, #d1337a 0%, #e8589c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
@@ -78,28 +89,25 @@ section[id] {
     transform: translateY(0) rotate(var(--r, 0deg));
   }
   50% {
-    transform: translateY(-12px) rotate(var(--r, 0deg));
+    transform: translateY(-10px) rotate(var(--r, 0deg));
   }
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
   }
-  50% {
-    opacity: 0.5;
-    transform: scale(0.85);
+  to {
+    transform: rotate(360deg);
   }
 }
 
 .animate-float {
-  animation: float 5s ease-in-out infinite;
+  animation: float 6s ease-in-out infinite;
 }
 
-.animate-twinkle {
-  animation: twinkle 2.5s ease-in-out infinite;
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -108,7 +116,7 @@ section[id] {
   }
 
   .animate-float,
-  .animate-twinkle {
+  .animate-spin-slow {
     animation: none;
   }
 
